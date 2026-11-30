@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Application recruitment stages
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  ASSESSMENT
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+// Types of AI analysis
+enum AnalysisType {
+  JOB_DESCRIPTION
+  CV_MATCH
+  INTERVIEW_QUESTIONS
+}
+
+// 1. User accounts
+model User {
+  id            String   @id @default(uuid())
+  name          String?
+  email         String   @unique
+  passwordHash  String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  applications Application[]
+  resumes      Resume[]
+}
+
+// 2. Job applications
+model Application {
+  id             String            @id @default(uuid())
+  company        String
+  role           String
+  location       String?
+  jobUrl         String?
+  jobDescription String?           @db.Text
+  status         ApplicationStatus @default(SAVED)
+  appliedAt      DateTime?
+  notes          String?           @db.Text
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  events    ApplicationEvent[]
+  analyses  AIAnalysis[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, status])
+  @@index([userId, createdAt])
+}
+
+// 3. Uploaded CVs
+model Resume {
+  id            String   @id @default(uuid())
+  name          String
+  originalName  String
+  mimeType      String
+  sizeBytes     Int
+  extractedText String?  @db.Text
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// 4. Application status history
+model ApplicationEvent {
+  id             String            @id @default(uuid())
+  previousStatus ApplicationStatus?
+  newStatus      ApplicationStatus
+  note           String?           @db.Text
+
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+// 5. AI analysis results
+model AIAnalysis {
+  id        String       @id @default(uuid())
+  type      AnalysisType
+  result    Json
+  model     String?
+  createdAt DateTime     @default(now())
+
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, type])
+}
