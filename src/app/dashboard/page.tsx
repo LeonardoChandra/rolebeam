@@ -90,7 +90,7 @@ async function DashboardContent() {
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900">Welcome back, {userName}!</h2>
 
-            <p className="mt-2 text-sm text-gray-500">Here's an overview of your job search progress.</p>
+            <p className="mt-2 text-sm text-gray-500">Here&apos;s an overview of your job search progress.</p>
           </div>
 
           {/* Statistics */}
