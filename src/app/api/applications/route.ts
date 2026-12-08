@@ -57,15 +57,34 @@ export async function GET(request: NextRequest) {
         : {}),
     };
 
-    const [applications, total] = await prisma.$transaction([
+    const [applications, total, statusCounts] = await Promise.all([
       prisma.application.findMany({
         where,
         orderBy: { updatedAt: "desc" },
         skip: (page - 1) * limit,
         take: limit,
       }),
+
       prisma.application.count({ where }),
+
+      prisma.application.groupBy({
+        by: ["status"],
+        where: {
+          userId: session.user.id,
+        },
+        _count: {
+          _all: true,
+        },
+      }),
     ]);
+
+    const summary = {
+      total: statusCounts.reduce((sum, item) => sum + item._count._all, 0),
+      applied: statusCounts.find((item) => item.status === "APPLIED")?._count._all ?? 0,
+      interviews: statusCounts.find((item) => item.status === "INTERVIEW")?._count._all ?? 0,
+      offers: statusCounts.find((item) => item.status === "OFFER")?._count._all ?? 0,
+      rejected: statusCounts.find((item) => item.status === "REJECTED")?._count._all ?? 0,
+    };
 
     return NextResponse.json({
       data: applications,
@@ -75,6 +94,7 @@ export async function GET(request: NextRequest) {
         total,
         totalPages: Math.ceil(total / limit),
       },
+      summary,
     });
   } catch (error) {
     console.error("Get applications error:", error);
