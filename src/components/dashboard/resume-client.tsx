@@ -8,10 +8,16 @@ import { ResumeList } from "./resume-list";
 
 import type { Resume, ResumeResponse } from "@/types/resume";
 
+import type { ResumeAnalysis } from "@/lib/ai/resume-analysis-schema";
+import { ResumeAnalysisView } from "./resume-analysis";
+
 export function ResumeClient() {
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [analysis, setAnalysis] = useState<ResumeAnalysis | null>(null);
+  const [analyzingResumeId, setAnalyzingResumeId] = useState<string | null>(null);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
 
   const loadResumes = useCallback(async (showLoading = true) => {
     if (showLoading) {
@@ -62,6 +68,30 @@ export function ResumeClient() {
     }
 
     await loadResumes();
+  }
+
+  async function handleAnalyze(resumeId: string) {
+    setAnalyzingResumeId(resumeId);
+    setAnalysis(null);
+    setAnalysisError(null);
+
+    try {
+      const response = await fetch(`/api/resumes/${resumeId}/analyze`, {
+        method: "POST",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to analyze resume.");
+      }
+
+      setAnalysis(result.data);
+    } catch (error) {
+      setAnalysisError(error instanceof Error ? error.message : "Something went wrong.");
+    } finally {
+      setAnalyzingResumeId(null);
+    }
   }
 
   async function handleDelete(resume: Resume) {
@@ -127,7 +157,15 @@ export function ResumeClient() {
             <p className="mt-3 text-sm text-gray-500">Loading your resumes...</p>
           </div>
         ) : (
-          <ResumeList resumes={resumes} onDelete={handleDelete} />
+          <ResumeList resumes={resumes} onDelete={handleDelete} onAnalyze={handleAnalyze} analyzingResumeId={analyzingResumeId} />
+        )}
+
+        {analysisError && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{analysisError}</p>}
+
+        {analysis && (
+          <div className="mt-8">
+            <ResumeAnalysisView analysis={analysis} />
+          </div>
         )}
       </section>
     </div>

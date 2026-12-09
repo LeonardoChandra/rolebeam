@@ -26,54 +26,48 @@ export type AggregateAIAnalysis = {
 
 export type AIAnalysisMinAggregateOutputType = {
   id: string | null
-  type: $Enums.AnalysisType | null
+  resumeId: string | null
   model: string | null
   createdAt: Date | null
-  applicationId: string | null
 }
 
 export type AIAnalysisMaxAggregateOutputType = {
   id: string | null
-  type: $Enums.AnalysisType | null
+  resumeId: string | null
   model: string | null
   createdAt: Date | null
-  applicationId: string | null
 }
 
 export type AIAnalysisCountAggregateOutputType = {
   id: number
-  type: number
+  resumeId: number
   result: number
   model: number
   createdAt: number
-  applicationId: number
   _all: number
 }
 
 
 export type AIAnalysisMinAggregateInputType = {
   id?: true
-  type?: true
+  resumeId?: true
   model?: true
   createdAt?: true
-  applicationId?: true
 }
 
 export type AIAnalysisMaxAggregateInputType = {
   id?: true
-  type?: true
+  resumeId?: true
   model?: true
   createdAt?: true
-  applicationId?: true
 }
 
 export type AIAnalysisCountAggregateInputType = {
   id?: true
-  type?: true
+  resumeId?: true
   result?: true
   model?: true
   createdAt?: true
-  applicationId?: true
   _all?: true
 }
 
@@ -151,11 +145,10 @@ export type AIAnalysisGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AIAnalysisGroupByOutputType = {
   id: string
-  type: $Enums.AnalysisType
+  resumeId: string
   result: runtime.JsonValue
-  model: string | null
+  model: string
   createdAt: Date
-  applicationId: string
   _count: AIAnalysisCountAggregateOutputType | null
   _min: AIAnalysisMinAggregateOutputType | null
   _max: AIAnalysisMaxAggregateOutputType | null
@@ -181,22 +174,20 @@ export type AIAnalysisWhereInput = {
   OR?: Prisma.AIAnalysisWhereInput[]
   NOT?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
   id?: Prisma.StringFilter<"AIAnalysis"> | string
-  type?: Prisma.EnumAnalysisTypeFilter<"AIAnalysis"> | $Enums.AnalysisType
+  resumeId?: Prisma.StringFilter<"AIAnalysis"> | string
   result?: Prisma.JsonFilter<"AIAnalysis">
-  model?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  model?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  applicationId?: Prisma.StringFilter<"AIAnalysis"> | string
-  application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
+  resume?: Prisma.XOR<Prisma.ResumeScalarRelationFilter, Prisma.ResumeWhereInput>
 }
 
 export type AIAnalysisOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  resumeId?: Prisma.SortOrder
   result?: Prisma.SortOrder
-  model?: Prisma.SortOrderInput | Prisma.SortOrder
+  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  applicationId?: Prisma.SortOrder
-  application?: Prisma.ApplicationOrderByWithRelationInput
+  resume?: Prisma.ResumeOrderByWithRelationInput
 }
 
 export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
@@ -204,21 +195,19 @@ export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
   OR?: Prisma.AIAnalysisWhereInput[]
   NOT?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
-  type?: Prisma.EnumAnalysisTypeFilter<"AIAnalysis"> | $Enums.AnalysisType
+  resumeId?: Prisma.StringFilter<"AIAnalysis"> | string
   result?: Prisma.JsonFilter<"AIAnalysis">
-  model?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  model?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  applicationId?: Prisma.StringFilter<"AIAnalysis"> | string
-  application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
+  resume?: Prisma.XOR<Prisma.ResumeScalarRelationFilter, Prisma.ResumeWhereInput>
 }, "id">
 
 export type AIAnalysisOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  resumeId?: Prisma.SortOrder
   result?: Prisma.SortOrder
-  model?: Prisma.SortOrderInput | Prisma.SortOrder
+  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  applicationId?: Prisma.SortOrder
   _count?: Prisma.AIAnalysisCountOrderByAggregateInput
   _max?: Prisma.AIAnalysisMaxOrderByAggregateInput
   _min?: Prisma.AIAnalysisMinOrderByAggregateInput
@@ -229,73 +218,65 @@ export type AIAnalysisScalarWhereWithAggregatesInput = {
   OR?: Prisma.AIAnalysisScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AIAnalysisScalarWhereWithAggregatesInput | Prisma.AIAnalysisScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
-  type?: Prisma.EnumAnalysisTypeWithAggregatesFilter<"AIAnalysis"> | $Enums.AnalysisType
+  resumeId?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
   result?: Prisma.JsonWithAggregatesFilter<"AIAnalysis">
-  model?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  model?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
-  applicationId?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
 }
 
 export type AIAnalysisCreateInput = {
   id?: string
-  type: $Enums.AnalysisType
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
-  application: Prisma.ApplicationCreateNestedOneWithoutAnalysesInput
+  resume: Prisma.ResumeCreateNestedOneWithoutAnalysesInput
 }
 
 export type AIAnalysisUncheckedCreateInput = {
   id?: string
-  type: $Enums.AnalysisType
+  resumeId: string
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
-  applicationId: string
 }
 
 export type AIAnalysisUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  application?: Prisma.ApplicationUpdateOneRequiredWithoutAnalysesNestedInput
+  resume?: Prisma.ResumeUpdateOneRequiredWithoutAnalysesNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AIAnalysisCreateManyInput = {
   id?: string
-  type: $Enums.AnalysisType
+  resumeId: string
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
-  applicationId: string
 }
 
 export type AIAnalysisUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AIAnalysisUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AIAnalysisListRelationFilter = {
@@ -310,115 +291,106 @@ export type AIAnalysisOrderByRelationAggregateInput = {
 
 export type AIAnalysisCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  resumeId?: Prisma.SortOrder
   result?: Prisma.SortOrder
   model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  applicationId?: Prisma.SortOrder
 }
 
 export type AIAnalysisMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  resumeId?: Prisma.SortOrder
   model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  applicationId?: Prisma.SortOrder
 }
 
 export type AIAnalysisMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  resumeId?: Prisma.SortOrder
   model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  applicationId?: Prisma.SortOrder
 }
 
-export type AIAnalysisCreateNestedManyWithoutApplicationInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput> | Prisma.AIAnalysisCreateWithoutApplicationInput[] | Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput[]
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput | Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput[]
-  createMany?: Prisma.AIAnalysisCreateManyApplicationInputEnvelope
+export type AIAnalysisCreateNestedManyWithoutResumeInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput> | Prisma.AIAnalysisCreateWithoutResumeInput[] | Prisma.AIAnalysisUncheckedCreateWithoutResumeInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutResumeInput | Prisma.AIAnalysisCreateOrConnectWithoutResumeInput[]
+  createMany?: Prisma.AIAnalysisCreateManyResumeInputEnvelope
   connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
 }
 
-export type AIAnalysisUncheckedCreateNestedManyWithoutApplicationInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput> | Prisma.AIAnalysisCreateWithoutApplicationInput[] | Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput[]
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput | Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput[]
-  createMany?: Prisma.AIAnalysisCreateManyApplicationInputEnvelope
+export type AIAnalysisUncheckedCreateNestedManyWithoutResumeInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput> | Prisma.AIAnalysisCreateWithoutResumeInput[] | Prisma.AIAnalysisUncheckedCreateWithoutResumeInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutResumeInput | Prisma.AIAnalysisCreateOrConnectWithoutResumeInput[]
+  createMany?: Prisma.AIAnalysisCreateManyResumeInputEnvelope
   connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
 }
 
-export type AIAnalysisUpdateManyWithoutApplicationNestedInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput> | Prisma.AIAnalysisCreateWithoutApplicationInput[] | Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput[]
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput | Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput[]
-  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutApplicationInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutApplicationInput[]
-  createMany?: Prisma.AIAnalysisCreateManyApplicationInputEnvelope
+export type AIAnalysisUpdateManyWithoutResumeNestedInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput> | Prisma.AIAnalysisCreateWithoutResumeInput[] | Prisma.AIAnalysisUncheckedCreateWithoutResumeInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutResumeInput | Prisma.AIAnalysisCreateOrConnectWithoutResumeInput[]
+  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutResumeInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutResumeInput[]
+  createMany?: Prisma.AIAnalysisCreateManyResumeInputEnvelope
   set?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   disconnect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   delete?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
-  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutApplicationInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutApplicationInput[]
-  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutApplicationInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutApplicationInput[]
+  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutResumeInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutResumeInput[]
+  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutResumeInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutResumeInput[]
   deleteMany?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
 }
 
-export type AIAnalysisUncheckedUpdateManyWithoutApplicationNestedInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput> | Prisma.AIAnalysisCreateWithoutApplicationInput[] | Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput[]
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput | Prisma.AIAnalysisCreateOrConnectWithoutApplicationInput[]
-  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutApplicationInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutApplicationInput[]
-  createMany?: Prisma.AIAnalysisCreateManyApplicationInputEnvelope
+export type AIAnalysisUncheckedUpdateManyWithoutResumeNestedInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput> | Prisma.AIAnalysisCreateWithoutResumeInput[] | Prisma.AIAnalysisUncheckedCreateWithoutResumeInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutResumeInput | Prisma.AIAnalysisCreateOrConnectWithoutResumeInput[]
+  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutResumeInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutResumeInput[]
+  createMany?: Prisma.AIAnalysisCreateManyResumeInputEnvelope
   set?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   disconnect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   delete?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
   connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
-  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutApplicationInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutApplicationInput[]
-  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutApplicationInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutApplicationInput[]
+  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutResumeInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutResumeInput[]
+  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutResumeInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutResumeInput[]
   deleteMany?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
 }
 
-export type EnumAnalysisTypeFieldUpdateOperationsInput = {
-  set?: $Enums.AnalysisType
-}
-
-export type AIAnalysisCreateWithoutApplicationInput = {
+export type AIAnalysisCreateWithoutResumeInput = {
   id?: string
-  type: $Enums.AnalysisType
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
 }
 
-export type AIAnalysisUncheckedCreateWithoutApplicationInput = {
+export type AIAnalysisUncheckedCreateWithoutResumeInput = {
   id?: string
-  type: $Enums.AnalysisType
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
 }
 
-export type AIAnalysisCreateOrConnectWithoutApplicationInput = {
+export type AIAnalysisCreateOrConnectWithoutResumeInput = {
   where: Prisma.AIAnalysisWhereUniqueInput
-  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput>
+  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput>
 }
 
-export type AIAnalysisCreateManyApplicationInputEnvelope = {
-  data: Prisma.AIAnalysisCreateManyApplicationInput | Prisma.AIAnalysisCreateManyApplicationInput[]
+export type AIAnalysisCreateManyResumeInputEnvelope = {
+  data: Prisma.AIAnalysisCreateManyResumeInput | Prisma.AIAnalysisCreateManyResumeInput[]
   skipDuplicates?: boolean
 }
 
-export type AIAnalysisUpsertWithWhereUniqueWithoutApplicationInput = {
+export type AIAnalysisUpsertWithWhereUniqueWithoutResumeInput = {
   where: Prisma.AIAnalysisWhereUniqueInput
-  update: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutApplicationInput, Prisma.AIAnalysisUncheckedUpdateWithoutApplicationInput>
-  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutApplicationInput, Prisma.AIAnalysisUncheckedCreateWithoutApplicationInput>
+  update: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutResumeInput, Prisma.AIAnalysisUncheckedUpdateWithoutResumeInput>
+  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutResumeInput, Prisma.AIAnalysisUncheckedCreateWithoutResumeInput>
 }
 
-export type AIAnalysisUpdateWithWhereUniqueWithoutApplicationInput = {
+export type AIAnalysisUpdateWithWhereUniqueWithoutResumeInput = {
   where: Prisma.AIAnalysisWhereUniqueInput
-  data: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutApplicationInput, Prisma.AIAnalysisUncheckedUpdateWithoutApplicationInput>
+  data: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutResumeInput, Prisma.AIAnalysisUncheckedUpdateWithoutResumeInput>
 }
 
-export type AIAnalysisUpdateManyWithWhereWithoutApplicationInput = {
+export type AIAnalysisUpdateManyWithWhereWithoutResumeInput = {
   where: Prisma.AIAnalysisScalarWhereInput
-  data: Prisma.XOR<Prisma.AIAnalysisUpdateManyMutationInput, Prisma.AIAnalysisUncheckedUpdateManyWithoutApplicationInput>
+  data: Prisma.XOR<Prisma.AIAnalysisUpdateManyMutationInput, Prisma.AIAnalysisUncheckedUpdateManyWithoutResumeInput>
 }
 
 export type AIAnalysisScalarWhereInput = {
@@ -426,42 +398,37 @@ export type AIAnalysisScalarWhereInput = {
   OR?: Prisma.AIAnalysisScalarWhereInput[]
   NOT?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
   id?: Prisma.StringFilter<"AIAnalysis"> | string
-  type?: Prisma.EnumAnalysisTypeFilter<"AIAnalysis"> | $Enums.AnalysisType
+  resumeId?: Prisma.StringFilter<"AIAnalysis"> | string
   result?: Prisma.JsonFilter<"AIAnalysis">
-  model?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  model?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  applicationId?: Prisma.StringFilter<"AIAnalysis"> | string
 }
 
-export type AIAnalysisCreateManyApplicationInput = {
+export type AIAnalysisCreateManyResumeInput = {
   id?: string
-  type: $Enums.AnalysisType
   result: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: string | null
+  model: string
   createdAt?: Date | string
 }
 
-export type AIAnalysisUpdateWithoutApplicationInput = {
+export type AIAnalysisUpdateWithoutResumeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AIAnalysisUncheckedUpdateWithoutApplicationInput = {
+export type AIAnalysisUncheckedUpdateWithoutResumeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AIAnalysisUncheckedUpdateManyWithoutApplicationInput = {
+export type AIAnalysisUncheckedUpdateManyWithoutResumeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumAnalysisTypeFieldUpdateOperationsInput | $Enums.AnalysisType
   result?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -469,66 +436,61 @@ export type AIAnalysisUncheckedUpdateManyWithoutApplicationInput = {
 
 export type AIAnalysisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  type?: boolean
+  resumeId?: boolean
   result?: boolean
   model?: boolean
   createdAt?: boolean
-  applicationId?: boolean
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  type?: boolean
+  resumeId?: boolean
   result?: boolean
   model?: boolean
   createdAt?: boolean
-  applicationId?: boolean
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  type?: boolean
+  resumeId?: boolean
   result?: boolean
   model?: boolean
   createdAt?: boolean
-  applicationId?: boolean
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectScalar = {
   id?: boolean
-  type?: boolean
+  resumeId?: boolean
   result?: boolean
   model?: boolean
   createdAt?: boolean
-  applicationId?: boolean
 }
 
-export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "result" | "model" | "createdAt" | "applicationId", ExtArgs["result"]["aIAnalysis"]>
+export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "resumeId" | "result" | "model" | "createdAt", ExtArgs["result"]["aIAnalysis"]>
 export type AIAnalysisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }
 export type AIAnalysisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }
 export type AIAnalysisIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  resume?: boolean | Prisma.ResumeDefaultArgs<ExtArgs>
 }
 
 export type $AIAnalysisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AIAnalysis"
   objects: {
-    application: Prisma.$ApplicationPayload<ExtArgs>
+    resume: Prisma.$ResumePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    type: $Enums.AnalysisType
+    resumeId: string
     result: runtime.JsonValue
-    model: string | null
+    model: string
     createdAt: Date
-    applicationId: string
   }, ExtArgs["result"]["aIAnalysis"]>
   composites: {}
 }
@@ -923,7 +885,7 @@ readonly fields: AIAnalysisFieldRefs;
  */
 export interface Prisma__AIAnalysisClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  application<T extends Prisma.ApplicationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDefaultArgs<ExtArgs>>): Prisma.Prisma__ApplicationClient<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  resume<T extends Prisma.ResumeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResumeDefaultArgs<ExtArgs>>): Prisma.Prisma__ResumeClient<runtime.Types.Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -954,11 +916,10 @@ export interface Prisma__AIAnalysisClient<T, Null = never, ExtArgs extends runti
  */
 export interface AIAnalysisFieldRefs {
   readonly id: Prisma.FieldRef<"AIAnalysis", 'String'>
-  readonly type: Prisma.FieldRef<"AIAnalysis", 'AnalysisType'>
+  readonly resumeId: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly result: Prisma.FieldRef<"AIAnalysis", 'Json'>
   readonly model: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly createdAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
-  readonly applicationId: Prisma.FieldRef<"AIAnalysis", 'String'>
 }
     
 

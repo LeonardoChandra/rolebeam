@@ -240,7 +240,6 @@ export type ApplicationWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.ApplicationEventListRelationFilter
-  analyses?: Prisma.AIAnalysisListRelationFilter
 }
 
 export type ApplicationOrderByWithRelationInput = {
@@ -258,7 +257,6 @@ export type ApplicationOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   events?: Prisma.ApplicationEventOrderByRelationAggregateInput
-  analyses?: Prisma.AIAnalysisOrderByRelationAggregateInput
 }
 
 export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -279,7 +277,6 @@ export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.ApplicationEventListRelationFilter
-  analyses?: Prisma.AIAnalysisListRelationFilter
 }, "id">
 
 export type ApplicationOrderByWithAggregationInput = {
@@ -332,7 +329,6 @@ export type ApplicationCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutApplicationsInput
   events?: Prisma.ApplicationEventCreateNestedManyWithoutApplicationInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUncheckedCreateInput = {
@@ -349,7 +345,6 @@ export type ApplicationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.ApplicationEventUncheckedCreateNestedManyWithoutApplicationInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUpdateInput = {
@@ -366,7 +361,6 @@ export type ApplicationUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutApplicationsNestedInput
   events?: Prisma.ApplicationEventUpdateManyWithoutApplicationNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationUncheckedUpdateInput = {
@@ -383,7 +377,6 @@ export type ApplicationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.ApplicationEventUncheckedUpdateManyWithoutApplicationNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationCreateManyInput = {
@@ -554,20 +547,6 @@ export type ApplicationUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ApplicationUpdateToOneWithWhereWithoutEventsInput, Prisma.ApplicationUpdateWithoutEventsInput>, Prisma.ApplicationUncheckedUpdateWithoutEventsInput>
 }
 
-export type ApplicationCreateNestedOneWithoutAnalysesInput = {
-  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutAnalysesInput, Prisma.ApplicationUncheckedCreateWithoutAnalysesInput>
-  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutAnalysesInput
-  connect?: Prisma.ApplicationWhereUniqueInput
-}
-
-export type ApplicationUpdateOneRequiredWithoutAnalysesNestedInput = {
-  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutAnalysesInput, Prisma.ApplicationUncheckedCreateWithoutAnalysesInput>
-  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutAnalysesInput
-  upsert?: Prisma.ApplicationUpsertWithoutAnalysesInput
-  connect?: Prisma.ApplicationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ApplicationUpdateToOneWithWhereWithoutAnalysesInput, Prisma.ApplicationUpdateWithoutAnalysesInput>, Prisma.ApplicationUncheckedUpdateWithoutAnalysesInput>
-}
-
 export type ApplicationCreateWithoutUserInput = {
   id?: string
   company: string
@@ -581,7 +560,6 @@ export type ApplicationCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.ApplicationEventCreateNestedManyWithoutApplicationInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUncheckedCreateWithoutUserInput = {
@@ -597,7 +575,6 @@ export type ApplicationUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.ApplicationEventUncheckedCreateNestedManyWithoutApplicationInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationCreateOrConnectWithoutUserInput = {
@@ -657,7 +634,6 @@ export type ApplicationCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutApplicationsInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUncheckedCreateWithoutEventsInput = {
@@ -673,7 +649,6 @@ export type ApplicationUncheckedCreateWithoutEventsInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationCreateOrConnectWithoutEventsInput = {
@@ -705,7 +680,6 @@ export type ApplicationUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutApplicationsNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutEventsInput = {
@@ -721,87 +695,6 @@ export type ApplicationUncheckedUpdateWithoutEventsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutApplicationNestedInput
-}
-
-export type ApplicationCreateWithoutAnalysesInput = {
-  id?: string
-  company: string
-  role: string
-  location?: string | null
-  jobUrl?: string | null
-  jobDescription?: string | null
-  status?: $Enums.ApplicationStatus
-  appliedAt?: Date | string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutApplicationsInput
-  events?: Prisma.ApplicationEventCreateNestedManyWithoutApplicationInput
-}
-
-export type ApplicationUncheckedCreateWithoutAnalysesInput = {
-  id?: string
-  company: string
-  role: string
-  location?: string | null
-  jobUrl?: string | null
-  jobDescription?: string | null
-  status?: $Enums.ApplicationStatus
-  appliedAt?: Date | string | null
-  notes?: string | null
-  userId: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  events?: Prisma.ApplicationEventUncheckedCreateNestedManyWithoutApplicationInput
-}
-
-export type ApplicationCreateOrConnectWithoutAnalysesInput = {
-  where: Prisma.ApplicationWhereUniqueInput
-  create: Prisma.XOR<Prisma.ApplicationCreateWithoutAnalysesInput, Prisma.ApplicationUncheckedCreateWithoutAnalysesInput>
-}
-
-export type ApplicationUpsertWithoutAnalysesInput = {
-  update: Prisma.XOR<Prisma.ApplicationUpdateWithoutAnalysesInput, Prisma.ApplicationUncheckedUpdateWithoutAnalysesInput>
-  create: Prisma.XOR<Prisma.ApplicationCreateWithoutAnalysesInput, Prisma.ApplicationUncheckedCreateWithoutAnalysesInput>
-  where?: Prisma.ApplicationWhereInput
-}
-
-export type ApplicationUpdateToOneWithWhereWithoutAnalysesInput = {
-  where?: Prisma.ApplicationWhereInput
-  data: Prisma.XOR<Prisma.ApplicationUpdateWithoutAnalysesInput, Prisma.ApplicationUncheckedUpdateWithoutAnalysesInput>
-}
-
-export type ApplicationUpdateWithoutAnalysesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  company?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jobUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jobDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
-  appliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutApplicationsNestedInput
-  events?: Prisma.ApplicationEventUpdateManyWithoutApplicationNestedInput
-}
-
-export type ApplicationUncheckedUpdateWithoutAnalysesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  company?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jobUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jobDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
-  appliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  events?: Prisma.ApplicationEventUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationCreateManyUserInput = {
@@ -831,7 +724,6 @@ export type ApplicationUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.ApplicationEventUpdateManyWithoutApplicationNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutUserInput = {
@@ -847,7 +739,6 @@ export type ApplicationUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.ApplicationEventUncheckedUpdateManyWithoutApplicationNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationUncheckedUpdateManyWithoutUserInput = {
@@ -871,12 +762,10 @@ export type ApplicationUncheckedUpdateManyWithoutUserInput = {
 
 export type ApplicationCountOutputType = {
   events: number
-  analyses: number
 }
 
 export type ApplicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | ApplicationCountOutputTypeCountEventsArgs
-  analyses?: boolean | ApplicationCountOutputTypeCountAnalysesArgs
 }
 
 /**
@@ -896,13 +785,6 @@ export type ApplicationCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.ApplicationEventWhereInput
 }
 
-/**
- * ApplicationCountOutputType without action
- */
-export type ApplicationCountOutputTypeCountAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AIAnalysisWhereInput
-}
-
 
 export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -919,7 +801,6 @@ export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Application$eventsArgs<ExtArgs>
-  analyses?: boolean | Prisma.Application$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
@@ -974,7 +855,6 @@ export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type ApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Application$eventsArgs<ExtArgs>
-  analyses?: boolean | Prisma.Application$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -989,7 +869,6 @@ export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     events: Prisma.$ApplicationEventPayload<ExtArgs>[]
-    analyses: Prisma.$AIAnalysisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1400,7 +1279,6 @@ export interface Prisma__ApplicationClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.Application$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  analyses<T extends Prisma.Application$analysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$analysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1864,30 +1742,6 @@ export type Application$eventsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ApplicationEventScalarFieldEnum | Prisma.ApplicationEventScalarFieldEnum[]
-}
-
-/**
- * Application.analyses
- */
-export type Application$analysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AIAnalysis
-   */
-  select?: Prisma.AIAnalysisSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AIAnalysis
-   */
-  omit?: Prisma.AIAnalysisOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AIAnalysisInclude<ExtArgs> | null
-  where?: Prisma.AIAnalysisWhereInput
-  orderBy?: Prisma.AIAnalysisOrderByWithRelationInput | Prisma.AIAnalysisOrderByWithRelationInput[]
-  cursor?: Prisma.AIAnalysisWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AIAnalysisScalarFieldEnum | Prisma.AIAnalysisScalarFieldEnum[]
 }
 
 /**

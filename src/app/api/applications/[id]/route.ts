@@ -26,9 +26,6 @@ export async function GET(_request: NextRequest, context: RouteContext) {
         events: {
           orderBy: { createdAt: "desc" },
         },
-        analyses: {
-          orderBy: { createdAt: "desc" },
-        },
       },
     });
 

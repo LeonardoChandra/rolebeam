@@ -889,11 +889,10 @@ export type ApplicationEventScalarFieldEnum = (typeof ApplicationEventScalarFiel
 
 export const AIAnalysisScalarFieldEnum = {
   id: 'id',
-  type: 'type',
+  resumeId: 'resumeId',
   result: 'result',
   model: 'model',
-  createdAt: 'createdAt',
-  applicationId: 'applicationId'
+  createdAt: 'createdAt'
 } as const
 
 export type AIAnalysisScalarFieldEnum = (typeof AIAnalysisScalarFieldEnum)[keyof typeof AIAnalysisScalarFieldEnum]
@@ -998,20 +997,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'AnalysisType'
- */
-export type EnumAnalysisTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnalysisType'>
-    
-
-
-/**
- * Reference to a field of type 'AnalysisType[]'
- */
-export type ListEnumAnalysisTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnalysisType[]'>
     
 
 

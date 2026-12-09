@@ -18,13 +18,6 @@ enum ApplicationStatus {
   WITHDRAWN
 }
 
-// Types of AI analysis
-enum AnalysisType {
-  JOB_DESCRIPTION
-  CV_MATCH
-  INTERVIEW_QUESTIONS
-}
-
 // 1. User accounts
 model User {
   id            String   @id @default(uuid())
@@ -54,8 +47,7 @@ model Application {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   events    ApplicationEvent[]
-  analyses  AIAnalysis[]
-
+  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -75,6 +67,8 @@ model Resume {
 
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  analyses  AIAnalysis[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -99,14 +93,13 @@ model ApplicationEvent {
 
 // 5. AI analysis results
 model AIAnalysis {
-  id        String       @id @default(uuid())
-  type      AnalysisType
+  id        String   @id @default(cuid())
+  resumeId  String
   result    Json
-  model     String?
-  createdAt DateTime     @default(now())
+  model     String
+  createdAt DateTime @default(now())
 
-  applicationId String
-  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  resume    Resume   @relation(fields: [resumeId], references: [id], onDelete: Cascade)
 
-  @@index([applicationId, type])
+  @@index([resumeId])
 }

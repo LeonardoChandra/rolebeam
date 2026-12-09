@@ -20,12 +20,3 @@ export const ApplicationStatus = {
 } as const
 
 export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
-
-
-export const AnalysisType = {
-  JOB_DESCRIPTION: 'JOB_DESCRIPTION',
-  CV_MATCH: 'CV_MATCH',
-  INTERVIEW_QUESTIONS: 'INTERVIEW_QUESTIONS'
-} as const
-
-export type AnalysisType = (typeof AnalysisType)[keyof typeof AnalysisType]

@@ -6,6 +6,8 @@ import type { Resume } from "@/types/resume";
 
 interface ResumeListProps {
   resumes: Resume[];
+  analyzingResumeId: string | null;
+  onAnalyze: (resumeId: string) => void;
   onDelete: (resume: Resume) => void;
 }
 
@@ -17,7 +19,7 @@ function formatFileSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-export function ResumeList({ resumes, onDelete }: ResumeListProps) {
+export function ResumeList({ resumes, analyzingResumeId, onAnalyze, onDelete }: ResumeListProps) {
   if (resumes.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-gray-300 bg-white px-6 py-14 text-center">
@@ -58,6 +60,15 @@ export function ResumeList({ resumes, onDelete }: ResumeListProps) {
                 </p>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => onAnalyze(resume.id)}
+              disabled={analyzingResumeId !== null}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {analyzingResumeId === resume.id ? "Analyzing..." : "Analyze with AI"}
+            </button>
 
             <button type="button" onClick={() => onDelete(resume)} aria-label={`Delete ${resume.name}`} title="Delete resume" className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-red-50 hover:text-red-600">
               <Trash2 className="h-4 w-4" />
