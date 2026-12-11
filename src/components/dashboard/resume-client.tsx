@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 
 import { ResumeUpload } from "./resume-upload";
@@ -12,6 +13,7 @@ import type { ResumeAnalysis } from "@/lib/ai/resume-analysis-schema";
 import { ResumeAnalysisView } from "./resume-analysis";
 
 export function ResumeClient() {
+  const router = useRouter();
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -157,7 +159,15 @@ export function ResumeClient() {
             <p className="mt-3 text-sm text-gray-500">Loading your resumes...</p>
           </div>
         ) : (
-          <ResumeList resumes={resumes} onDelete={handleDelete} onAnalyze={handleAnalyze} analyzingResumeId={analyzingResumeId} />
+          <ResumeList
+            resumes={resumes}
+            onDelete={handleDelete}
+            onAnalyze={handleAnalyze}
+            analyzingResumeId={analyzingResumeId}
+            onViewHistory={(resumeId) => {
+              router.push(`/dashboard/resumes/${resumeId}/analyses`);
+            }}
+          />
         )}
 
         {analysisError && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{analysisError}</p>}
